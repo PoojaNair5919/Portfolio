@@ -169,6 +169,25 @@
       fillList('v-high', r.highlights).style.display = (r.highlights && r.highlights.length) ? '' : 'none';
       fillList('v-scan', r.scan);
       document.getElementById('v-scan-wrap').style.display = (r.scan && r.scan.length) ? '' : 'none';
+      var bd = document.getElementById('v-badges');
+      if (bd) {
+        bd.innerHTML = (r.badges || []).map(function (b) { return '<span class="pill-winner"><i class="fas ' + esc(b.icon) + ' mr-1"></i>' + esc(b.label) + '</span>'; }).join('');
+      }
+      var vd = document.getElementById('v-video');
+      if (vd) {
+        vd.innerHTML = r.video ? '<p>' + esc(r.video.label || 'Video walkthrough') + '</p><video controls preload="none" playsinline poster="' + esc(r.video.poster) + '" src="' + esc(r.video.src) + '"></video>' : '';
+        vd.style.display = r.video ? '' : 'none';
+      }
+      var lk = document.getElementById('v-links');
+      if (lk) {
+        lk.innerHTML = (r.links || []).map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>' + esc(l.label) + '</a>'; }).join('');
+        lk.style.display = (r.links && r.links.length) ? '' : 'none';
+      }
+      var ce = document.getElementById('v-certs');
+      if (ce) {
+        ce.innerHTML = (r.certs || []).map(function (c) { return '<a href="' + esc(c.src) + '" target="_blank" rel="noopener"><img src="' + esc(c.src) + '" alt="' + esc(c.alt) + '" loading="lazy"></a>'; }).join('');
+        ce.style.display = (r.certs && r.certs.length) ? '' : 'none';
+      }
       var note = document.getElementById('v-note');
       note.textContent = r.note || '';
       note.style.display = r.note ? '' : 'none';
