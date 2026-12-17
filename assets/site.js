@@ -173,6 +173,24 @@
       if (bd) {
         bd.innerHTML = (r.badges || []).map(function (b) { return '<span class="pill-winner"><i class="fas ' + esc(b.icon) + ' mr-1"></i>' + esc(b.label) + '</span>'; }).join('');
       }
+      var tg = document.getElementById('v-tags');
+      if (tg) {
+        tg.innerHTML = (r.tags || []).map(function (t) { return '<a class="vtag vtag-' + esc(t.kind) + '" href="' + esc(t.url) + '" target="_blank" rel="noopener"><i class="' + esc(t.icon) + '"></i><span><b>' + esc(t.label) + '</b><small>' + esc(t.sub) + '</small></span></a>'; }).join('');
+        tg.style.display = (r.tags && r.tags.length) ? '' : 'none';
+      }
+      var rs = document.getElementById('v-resource');
+      if (rs) {
+        var x = r.resource;
+        if (x) {
+          rs.id = 'v-resource';
+          rs.innerHTML = '<h3 id="free-template">' + esc(x.title) + '</h3>' +
+            x.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+            '<div class="res-links">' + x.links.map(function (l) { return '<a' + (l.primary ? ' class="primary"' : '') + ' href="' + esc(l.url) + '" target="_blank" rel="noopener"><i class="' + esc(l.icon) + '"></i>' + esc(l.label) + '</a>'; }).join('') + '</div>' +
+            (x.image ? '<img src="' + esc(x.image.src) + '" alt="' + esc(x.image.alt) + '" loading="lazy" onerror="this.remove()">' : '') +
+            '<div class="res-tags">' + x.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
+          rs.style.display = '';
+        } else { rs.innerHTML = ''; rs.style.display = 'none'; }
+      }
       var vd = document.getElementById('v-video');
       if (vd) {
         vd.innerHTML = r.video ? '<p>' + esc(r.video.label || 'Video walkthrough') + '</p><video controls preload="none" playsinline poster="' + esc(r.video.poster) + '" src="' + esc(r.video.src) + '"></video>' : '';
@@ -180,7 +198,7 @@
       }
       var lk = document.getElementById('v-links');
       if (lk) {
-        lk.innerHTML = (r.links || []).map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>' + esc(l.label) + '</a>'; }).join('');
+        lk.innerHTML = (r.links || []).map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><i class="' + (l.icon ? esc(l.icon) : 'fas fa-file-pdf') + '"></i>' + esc(l.label) + '</a>'; }).join('');
         lk.style.display = (r.links && r.links.length) ? '' : 'none';
       }
       var ce = document.getElementById('v-certs');
@@ -240,8 +258,11 @@
     var qid = '';
     try { qid = new URLSearchParams(location.search).get('r') || ''; } catch (e) {}
     var hid = location.hash.replace('#', '');
-    var start = R[qid] ? qid : (R[hid] ? hid : window.DEFAULT_REPORT);
+    var start = R[qid] ? qid : (R[hid] ? hid : (hid === 'free-template' ? 'pulse' : window.DEFAULT_REPORT));
     show(start, false);
+    if (hid === 'free-template') {
+      setTimeout(function () { var t = document.getElementById('free-template'); if (t) t.scrollIntoView({ block: 'start' }); }, 300);
+    }
   }
 
   /* ---------- case studies: filters, expand, tabs ---------- */
