@@ -193,52 +193,17 @@
 @media(max-width:640px){.aw-sp::before{left:15px}.aw-item,.aw-item:nth-child(odd),.aw-item:nth-child(even){justify-content:flex-start;padding-left:40px;transform:translateX(-20px)}.aw-item.in{transform:none}.aw-node{left:15px;width:30px;height:30px;margin:-15px 0 0 -15px;font-size:12px}.aw-card{width:100%}.aw-item:nth-child(odd) .aw-card,.aw-item:nth-child(even) .aw-card{border-right:1px solid #e5e7eb;border-left:4px solid var(--c);align-items:flex-start;text-align:left}.dark-mode .aw-item:nth-child(odd) .aw-card{border-right-color:#222}.aw-go{display:none}}
 @media(prefers-reduced-motion:reduce){.aw-item{opacity:1!important;transform:none!important;transition:none}.aw-card,.aw-card::before,.aw-node{transition:none}.aw-aw .aw-node::after{animation:none}}
 </style>
-<section class="py-12 bg-white">
- <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-animate" style="max-width:56rem;margin:0 auto">
-  <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Awards and results, 2026</h2>
-  <div class="aw-sum" role="group" aria-label="Filter results">
-   <button type="button" class="aw-pill aw-win" data-f="win" aria-pressed="false">2 wins</button>
-   <button type="button" class="aw-pill aw-top" data-f="top" aria-pressed="false">1 Top Performer</button>
-   <button type="button" class="aw-pill aw-run" data-f="run" aria-pressed="false">4 runner-ups</button>
-   <button type="button" class="aw-pill aw-aw" data-f="aw" aria-pressed="false">3 special awards</button>
-  </div>
-  <ul class="aw-sp" id="aw-list"><li class="aw-item aw-win" data-kind="win" style="--d:0ms"><span class="aw-node"><i class="fas fa-trophy"></i></span><a class="aw-card" href="challenge-may.html"><span class="aw-month">May</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-trophy"></i>Winner</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:90ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-jun.html"><span class="aw-month">June</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-top" data-kind="top" style="--d:180ms"><span class="aw-node"><i class="fas fa-star"></i></span><a class="aw-card" href="challenge-jul.html"><span class="aw-month">July</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-star"></i>Top Performer</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:270ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-aug.html"><span class="aw-month">August</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-win" data-kind="win" style="--d:360ms"><span class="aw-node"><i class="fas fa-trophy"></i></span><a class="aw-card" href="challenge-sep.html"><span class="aw-month">September</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-trophy"></i>Winner</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-aw" data-kind="aw" style="--d:450ms"><span class="aw-node"><i class="fas fa-palette"></i></span><a class="aw-card" href="challenge-oct.html"><span class="aw-month">October</span><span class="aw-chal">Onyx Data DataDNA</span><span class="aw-res"><i class="fas fa-palette"></i>Creative Head Award</span><span class="aw-tag">Special community award</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:540ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-octdb.html"><span class="aw-month">October</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run aw" style="--d:630ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-pulse.html"><span class="aw-month">November</span><span class="aw-chal">Onyx Data DataDNA</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-tag">+ Storyteller and Creative Head badges</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li></ul>
- </div>
-</section>
-<script>
-(function () {
-  var items = document.querySelectorAll('#aw-list .aw-item');
-  if (!items.length) return;
-  var show = function (el) { el.classList.add('in'); };
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    items.forEach(function (el) { io.observe(el); });
-  } else { items.forEach(show); }
-  var pills = document.querySelectorAll('.aw-pill');
-  pills.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') === 'true';
-      pills.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      var f = on ? '' : b.getAttribute('data-f');
-      if (!on) b.setAttribute('aria-pressed', 'true');
-      items.forEach(function (el) { el.classList.toggle('dim', !!f && (' ' + el.getAttribute('data-kind') + ' ').indexOf(' ' + f + ' ') < 0); });
-    });
-  });
-})();
-</script>
-
-
- <section class="py-14 sm:py-16 bg-white" id="featured">
+<section class="py-14 sm:py-16 bg-white" id="featured">
   <style>
   .fc-wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
   .fc-stage{display:grid}
   .fc-slide{grid-area:1/1;min-width:0;animation:fcIn .5s ease both}
   .fc-slide[hidden]{display:none}
   @keyframes fcIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-  .fc-head{text-align:center;margin-bottom:1.5rem;min-height:8rem}
-  .fc-title{font-size:1.6rem;font-weight:700;color:#1f2937;margin:.75rem 0 .4rem}
+  .fc-head{text-align:center;margin-bottom:1.25rem;min-height:6.5rem}
+  .fc-heading{text-align:center;font-size:1.5rem;font-weight:700;color:#1f2937;margin:0 0 1.5rem}
+  .dark-mode .fc-heading{color:#f3f4f6}
+  .fc-title{font-size:1.15rem;font-weight:700;color:#1f2937;margin:.75rem 0 .4rem}
   .fc-sub{font-size:.875rem;color:#4b5563;margin:0}
   .fc-sub a{color:#2563eb;font-weight:600;text-decoration:none;white-space:nowrap}
   .fc-sub a:hover{text-decoration:underline}
@@ -264,12 +229,13 @@
   @media(max-width:640px){.fc-head{min-height:10.5rem}.fc-title{font-size:1.3rem}}
   @media(prefers-reduced-motion:reduce){.fc-slide{animation:none}.fc-dot[aria-current="true"].run i{animation:none;width:100%}}
   </style>
-  <div class="fc-wrap" role="region" aria-roledescription="carousel" aria-label="Featured live reports">
+  <div class="fc-wrap" role="region" aria-roledescription="carousel" aria-label="Featured reports">
+   <h2 class="fc-heading">Featured reports</h2>
    <div class="fc-stage" id="fc-stage" aria-live="off">
     <div class="fc-slide" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3">
      <div class="fc-head">
       <span class="pill-winner"><i class="fas fa-trophy mr-1"></i>Featured &middot; Winner, September 2026</span>
-      <h2 class="fc-title">UK Insurance Claims</h2>
+      <h3 class="fc-title">UK Insurance Claims</h3>
       <p class="fc-sub">DataBuzz Power BI Challenge, September 2026. Live and interactive. <a href="challenge-sep.html">Read more</a></p>
      </div>
      <div class="embed-frame" data-csrc="https://app.powerbi.com/view?r=eyJrIjoiN2JhMDkzNWUtNTljYy00MTU0LTllY2YtMWQ1OTRkYjBlZmE0IiwidCI6IjYyMzg4ZWE4LTk5NjQtNDkzYy1iMzEwLTI1ZjllN2JiNmU4MyJ9" data-title="UK Insurance Claims"><div class="embed-ratio"><div class="embed-placeholder"><div class="embed-spinner"></div><span>Loading live report&hellip;</span></div></div></div>
@@ -277,7 +243,7 @@
     <div class="fc-slide" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
      <div class="fc-head">
       <span class="pill-pending"><i class="fas fa-hourglass-half mr-1"></i>Round 2 entry &middot; Results pending</span>
-      <h2 class="fc-title">First Light</h2>
+      <h3 class="fc-title">First Light</h3>
       <p class="fc-sub">Power BI Dataviz World Champs 2027, Round 2. Live and interactive. <a href="challenge-firstlight.html">Read more</a></p>
      </div>
      <div class="embed-frame" data-csrc="https://app.powerbi.com/view?r=eyJrIjoiZjEwYjY4ZmUtMjlmYS00OWQwLWE4Y2EtZWFlNzdmZGQ3OWRhIiwidCI6IjYyMzg4ZWE4LTk5NjQtNDkzYy1iMzEwLTI1ZjllN2JiNmU4MyJ9" data-title="First Light"><div class="embed-ratio"><div class="embed-placeholder"><div class="embed-spinner"></div><span>Loading live report&hellip;</span></div></div></div>
@@ -285,8 +251,8 @@
     <div class="fc-slide" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
      <div class="fc-head">
       <span class="pill-runnerup"><i class="fas fa-medal mr-1"></i>Runner-up &middot; November 2026</span>
-      <h2 class="fc-title">Pulse Check: Health Systems 2018&ndash;2024</h2>
-      <p class="fc-sub">Onyx Data DataDNA, November 2026, with The Storyteller and Creative Head badges. Live and interactive. <a href="challenge-pulse.html">Read more</a></p>
+      <h3 class="fc-title">Pulse Check: Health Systems 2018&ndash;2024</h3>
+      <p class="fc-sub">Onyx Data DataDNA, November 2026, with two special community awards, The Storyteller and Creative Head. Live and interactive. <a href="challenge-pulse.html">Read more</a></p>
      </div>
      <div class="embed-frame" data-csrc="https://app.powerbi.com/view?r=eyJrIjoiMWRkMDY3NTYtNzA3ZC00NTkwLWIxMTUtODVlZjA5YTA4YzYwIiwidCI6IjYyMzg4ZWE4LTk5NjQtNDkzYy1iMzEwLTI1ZjllN2JiNmU4MyJ9" data-title="Pulse Check: Health Systems 2018-2024"><div class="embed-ratio"><div class="embed-placeholder"><div class="embed-spinner"></div><span>Loading live report&hellip;</span></div></div></div>
     </div>
@@ -366,7 +332,44 @@
     io.observe(stage);
   })();
   </script>
- </section>
+ </section><section class="py-12 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-animate" style="max-width:56rem;margin:0 auto">
+  <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Awards and results, 2026</h2>
+  <div class="aw-sum" role="group" aria-label="Filter results">
+   <button type="button" class="aw-pill aw-win" data-f="win" aria-pressed="false">2 wins</button>
+   <button type="button" class="aw-pill aw-top" data-f="top" aria-pressed="false">1 Top Performer</button>
+   <button type="button" class="aw-pill aw-run" data-f="run" aria-pressed="false">4 runner-ups</button>
+   <button type="button" class="aw-pill aw-aw" data-f="aw" aria-pressed="false">3 special awards</button>
+  </div>
+  <ul class="aw-sp" id="aw-list"><li class="aw-item aw-win" data-kind="win" style="--d:0ms"><span class="aw-node"><i class="fas fa-trophy"></i></span><a class="aw-card" href="challenge-may.html"><span class="aw-month">May</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-trophy"></i>Winner</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:90ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-jun.html"><span class="aw-month">June</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-top" data-kind="top" style="--d:180ms"><span class="aw-node"><i class="fas fa-star"></i></span><a class="aw-card" href="challenge-jul.html"><span class="aw-month">July</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-star"></i>Top Performer</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:270ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-aug.html"><span class="aw-month">August</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-win" data-kind="win" style="--d:360ms"><span class="aw-node"><i class="fas fa-trophy"></i></span><a class="aw-card" href="challenge-sep.html"><span class="aw-month">September</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-trophy"></i>Winner</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-aw" data-kind="aw" style="--d:450ms"><span class="aw-node"><i class="fas fa-palette"></i></span><a class="aw-card" href="challenge-oct.html"><span class="aw-month">October</span><span class="aw-chal">Onyx Data DataDNA</span><span class="aw-res"><i class="fas fa-palette"></i>Creative Head Award</span><span class="aw-tag">Special community award</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run" style="--d:540ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-octdb.html"><span class="aw-month">October</span><span class="aw-chal">DataBuzz Power BI</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li><li class="aw-item aw-run" data-kind="run aw" style="--d:630ms"><span class="aw-node"><i class="fas fa-medal"></i></span><a class="aw-card" href="challenge-pulse.html"><span class="aw-month">November</span><span class="aw-chal">Onyx Data DataDNA</span><span class="aw-res"><i class="fas fa-medal"></i>Runner-up</span><span class="aw-tag">+ Special community awards: The Storyteller and Creative Head</span><span class="aw-go">View report <i class="fas fa-arrow-right"></i></span></a></li></ul>
+ </div>
+</section>
+<script>
+(function () {
+  var items = document.querySelectorAll('#aw-list .aw-item');
+  if (!items.length) return;
+  var show = function (el) { el.classList.add('in'); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(show); }
+  var pills = document.querySelectorAll('.aw-pill');
+  pills.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      pills.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      var f = on ? '' : b.getAttribute('data-f');
+      if (!on) b.setAttribute('aria-pressed', 'true');
+      items.forEach(function (el) { el.classList.toggle('dim', !!f && (' ' + el.getAttribute('data-kind') + ' ').indexOf(' ' + f + ' ') < 0); });
+    });
+  });
+})();
+</script>
+
+
+ 
 
  <section class="py-14 sm:py-16 bg-gray-50">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
